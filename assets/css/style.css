@@ -268,6 +268,47 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
    ========================================================= */
 .lineup { padding-top: var(--section-gap-s); }
 .lineup .lead { max-width: 56ch; }
+/* Titkos fellépők: plakát-kártyák magenta→narancs hullámszínben, raszterpontokkal és nagy kérdőjellel */
+.secret-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-lg); margin-bottom: var(--space-3xl); }
+.secret-card {
+  position: relative; isolation: isolate; overflow: clip;
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: var(--space-sm);
+  aspect-ratio: 4 / 5; padding: var(--space-lg); border-radius: var(--radius-card);
+  background:
+    radial-gradient(110% 80% at 0% 0%, color-mix(in oklab, var(--color-magenta) 85%, transparent), transparent 65%),
+    radial-gradient(110% 80% at 100% 100%, color-mix(in oklab, var(--color-accent) 80%, transparent), transparent 65%),
+    var(--color-paper-3);
+  border: 1px solid color-mix(in oklab, var(--color-ink) 12%, transparent);
+}
+.secret-card--headliner { grid-column: span 2; aspect-ratio: auto; min-height: 340px; }
+.secret-card::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background-image: radial-gradient(circle, color-mix(in oklab, var(--color-ink) 22%, transparent) 30%, transparent 36%); background-size: 10px 10px;
+  -webkit-mask-image: linear-gradient(135deg, #000, transparent 55%); mask-image: linear-gradient(135deg, #000, transparent 55%);
+}
+.secret-card::after {
+  content: ""; position: absolute; z-index: -1; right: -18%; top: -14%; width: 62%; aspect-ratio: 1; border-radius: 50%;
+  background: repeating-linear-gradient(135deg, var(--color-accent-ink) 0 5px, transparent 5px 13px); opacity: 0.22;
+}
+.secret-q {
+  position: absolute; inset: 0; z-index: -1; display: grid; place-items: center; padding-bottom: 12%;
+  font-family: var(--font-display); font-weight: 800; line-height: 1; font-size: clamp(5rem, 9vw, 9rem);
+  color: color-mix(in oklab, var(--color-accent-hi) 70%, transparent);
+  text-shadow: 0 0 40px color-mix(in oklab, var(--color-accent) 60%, transparent);
+  filter: blur(1.5px);
+  transition: transform var(--dur-long) var(--ease-out), filter var(--dur-long) var(--ease-out);
+}
+.secret-card--headliner .secret-q { font-size: clamp(6rem, 12vw, 11rem); }
+.secret-card:hover .secret-q { transform: scale(1.08) rotate(-6deg); filter: blur(0); }
+.secret-name { font-family: var(--font-display); font-weight: 800; font-size: var(--text-title); line-height: 1.1; text-transform: uppercase; color: var(--color-ink); }
+.secret-card--headliner .secret-name { font-size: var(--text-xl); }
+.secret-tag {
+  padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-pill);
+  font-weight: 700; font-size: var(--text-xs); white-space: nowrap;
+  background: color-mix(in oklab, var(--color-paper) 70%, transparent); border: 1px solid color-mix(in oklab, var(--color-ink) 25%, transparent); color: var(--color-ink);
+}
+.secret-card--headliner .secret-tag { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+
 .days { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); }
 .day { display: grid; gap: var(--space-sm); align-content: start; padding-top: var(--space-lg); border-top: 2px solid var(--color-accent); }
 .day-date { font-family: var(--font-display); font-weight: 800; font-size: var(--text-display-s); line-height: 1; color: var(--color-accent); font-variant-numeric: tabular-nums; }
@@ -521,6 +562,8 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
   .deco--sponsors-side { width: 70px; }
   .dots--about { display: none; }
   .sphere--lineup { width: 170px; right: -80px; top: -100px; }
+  .secret-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .secret-card--headliner { min-height: 260px; }
 }
 
 @media (max-width: 40rem) {
@@ -536,6 +579,10 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
   .ticket-grid, .ticket-grid--two, .days { grid-template-columns: minmax(0, 1fr); }
   .info-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
   .past-lineup { padding: var(--space-xl) var(--space-md); }
+  .secret-grid { gap: var(--space-sm); margin-bottom: var(--space-2xl); }
+  .secret-card { padding: var(--space-md); }
+  .secret-card--headliner { min-height: 220px; }
+  .secret-name, .secret-card--headliner .secret-name { font-size: var(--text-md); }
   .poster-names { gap: var(--space-xs) var(--space-lg); }
   .poster-names li { font-size: var(--text-lg); }
   .poster-names li.is-big { font-size: var(--text-2xl); }
