@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Jegyeim – SZIG Feszt 2027</title>
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#120a0e">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Manrope:wght@400;700&display=swap&subset=latin-ext" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/shop.css">
+</head>
+<body data-title="meta.mine">
+  <header class="shop-header">
+    <div class="nav-inner">
+      <a class="nav-logo" href="index.html"><img src="assets/img/logo-wordmark.webp" alt="SZIG Feszt" width="817" height="404"></a>
+      <a class="shop-back" href="index.html" data-t="back">Vissza a főoldalra</a>
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Nyelv / Jazyk / Language">
+          <button type="button" data-lang="hu" aria-pressed="true">HU</button>
+          <button type="button" data-lang="sk" aria-pressed="false">SK</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="shop-main">
+    <div class="shop-wrap" id="view" aria-live="polite">
+      <div class="state-box"><div class="spinner" aria-hidden="true"></div><p data-t="mine.loading">Betöltés…</p></div>
+    </div>
+  </main>
+
+  <footer class="shop-footer">
+    <div class="shop-wrap">
+      <span>© SZIG Feszt</span>
+      <a href="aszf.html">ÁSZF / VOP / Terms</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/shop.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    const S = window.Shop;
+    const view = document.getElementById("view");
+    const orderId = S.params.get("order");
+    const key = S.params.get("key");
+    const justPaid = S.params.get("paid") === "1";
+    let order = null;
+    let polls = 0;
+
+    function box(title, text, withButton, spinner) {
+      view.innerHTML = `<div class="state-box">
+        ${spinner ? '<div class="spinner" aria-hidden="true"></div>' : ""}
+        <h1 class="shop-title" style="font-size:var(--text-2xl)">${S.esc(title)}</h1>
+        <p>${text}</p>
+        ${withButton ? `<a class="btn btn-primary" href="jegyvasarlas.html">${S.esc(S.t("mine.buyAgain"))}</a>` : ""}
+      </div>`;
+    }
+
+    function render() {
+      if (!order) return;
+      if (order.status === "paid") return renderTickets();
+      if (order.status === "pending" && justPaid && polls < 40) return box(S.t("mine.processing"), S.esc(S.t("mine.processingHelp")), false, true);
+      if (order.status === "pending") return box(S.t("mine.pendingTitle"), S.esc(S.t("mine.pendingLead")), true);
+      if (order.status === "expired") return box(S.t("mine.expiredTitle"), S.esc(S.t("mine.expiredLead")), true);
+      if (order.status === "refunded") return box(S.t("mine.refundedTitle"), S.esc(S.t("mine.refundedLead")), true);
+    }
+
+    function renderTickets() {
+      const pdfUrl = `/api/orders/${encodeURIComponent(orderId)}/pdf?key=${encodeURIComponent(key)}`;
+      view.innerHTML = `
+        <h1 class="shop-title">${S.esc(S.t("mine.paidTitle"))}</h1>
+        <p class="lead shop-lead">${S.t("mine.paidLead", S.esc(order.buyerEmail))}</p>
+        <div class="tickets-head">
+          <a class="btn btn-primary" href="${pdfUrl}" download>${S.esc(S.t("mine.pdf"))}</a>
+          <span class="step-help">${S.esc(S.t("mine.order"))}: <strong>${S.esc(order.id)}</strong></span>
+        </div>
+        <p class="step-help" style="margin-top:var(--space-md)">${S.esc(S.t("mine.howTo"))}</p>
+        <div class="ticket-cards">
+          ${order.tickets.map(tk => `
+            <article class="tcard${tk.checkedIn ? " is-used" : ""}">
+              <div class="tcard-top"><div class="type-name">${S.esc(tk.typeName[S.lang] || tk.typeName.hu)}</div></div>
+              ${tk.qrSvg ? `<div class="tcard-qr">${tk.qrSvg}</div>` : ""}
+              <dl class="tcard-body">
+                <div><dt>${S.esc(S.t("mine.holder"))}</dt><dd>${S.esc(tk.holder)}</dd></div>
+                <div><dt>${S.esc(S.t("mine.code"))}</dt><dd class="code">${S.esc(tk.id.replace(/(.{4})(.{4})(.{4})/, "$1-$2-$3"))}</dd></div>
+                ${tk.checkedIn ? `<div><span class="tcard-flag">${S.esc(S.t("mine.checkedIn"))}</span></div>` : ""}
+                ${tk.status === "void" ? `<div><span class="tcard-flag">${S.esc(S.t("mine.void"))}</span></div>` : ""}
+              </dl>
+            </article>`).join("")}
+        </div>`;
+    }
+
+    async function load() {
+      if (!orderId || !key) return box(S.t("mine.notFound"), "", true);
+      const res = await S.api(`/api/orders/${encodeURIComponent(orderId)}?key=${encodeURIComponent(key)}`);
+      if (!res.ok) {
+        if (res.status === 404) return box(S.t("mine.notFound"), "", true);
+        return box(S.errorText(res.error), "", false);
+      }
+      order = res.data;
+      // Show the tickets in the language the buyer ordered in, unless they chose one here
+      if (polls === 0 && !S.params.get("lang") && order.lang && order.lang !== S.lang) {
+        try { if (!localStorage.getItem("szig-lang")) S.setLang(order.lang); } catch (e) { /* privát mód */ }
+      }
+      render();
+      // Stripe usually confirms within seconds; keep asking for up to ~1.5 minutes
+      if (order.status === "pending" && justPaid && polls < 40) {
+        polls++;
+        setTimeout(load, polls < 10 ? 1500 : 3000);
+      }
+    }
+
+    S.onLang(render);
+    load();
+  })();
+  </script>
+</body>
+</html>

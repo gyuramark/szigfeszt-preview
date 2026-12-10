@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Jegyvásárlás – SZIG Feszt 2027</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#120a0e">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Manrope:wght@400;700&display=swap&subset=latin-ext" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/shop.css">
+</head>
+<body data-title="meta.buy">
+  <header class="shop-header">
+    <div class="nav-inner">
+      <a class="nav-logo" href="index.html"><img src="assets/img/logo-wordmark.webp" alt="SZIG Feszt" width="817" height="404"></a>
+      <a class="shop-back" href="index.html" data-t="back">Vissza a főoldalra</a>
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Nyelv / Jazyk / Language">
+          <button type="button" data-lang="hu" aria-pressed="true">HU</button>
+          <button type="button" data-lang="sk" aria-pressed="false">SK</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="shop-main">
+    <div class="shop-wrap">
+      <h1 class="shop-title" data-t="buy.title">Jegyvásárlás</h1>
+      <p class="lead shop-lead" data-t="buy.lead"></p>
+      <p class="notice notice--test" id="test-mode" hidden data-t="testMode"></p>
+      <p class="notice notice--warn" id="cancelled" hidden data-t="buy.cancelled"></p>
+
+      <form class="checkout" id="checkout" novalidate>
+        <div>
+          <section class="step" aria-labelledby="s1">
+            <h2 class="step-title" id="s1"><span class="step-num">01</span> <span data-t="buy.step1">Válassz jegyet</span></h2>
+            <div class="type-list" id="types" aria-live="polite"><p class="step-help" data-t="mine.loading"></p></div>
+          </section>
+
+          <section class="step" aria-labelledby="s2">
+            <h2 class="step-title" id="s2"><span class="step-num">02</span> <span data-t="buy.step2">Kinek szólnak a jegyek?</span></h2>
+            <p class="step-help" data-t="buy.step2help"></p>
+            <div class="fields fields--2 holders" id="holders"></div>
+          </section>
+
+          <section class="step" aria-labelledby="s3">
+            <h2 class="step-title" id="s3"><span class="step-num">03</span> <span data-t="buy.step3">Az adataid</span></h2>
+            <div class="fields">
+              <div class="field">
+                <label for="buyer-name" data-t="buy.name">Teljes név</label>
+                <input type="text" id="buyer-name" autocomplete="name" maxlength="80" required>
+              </div>
+            </div>
+            <div class="fields fields--2">
+              <div class="field">
+                <label for="buyer-email" data-t="buy.email">E-mail-cím</label>
+                <input type="email" id="buyer-email" autocomplete="email" inputmode="email" maxlength="120" required>
+                <p class="help" data-t="buy.emailHelp"></p>
+              </div>
+              <div class="field">
+                <label for="buyer-email2" data-t="buy.email2">E-mail-cím még egyszer</label>
+                <input type="email" id="buyer-email2" autocomplete="email" inputmode="email" maxlength="120" required>
+              </div>
+            </div>
+            <label class="check"><input type="checkbox" id="terms"> <span data-t="buy.terms"></span></label>
+          </section>
+        </div>
+
+        <aside class="summary" aria-labelledby="sum-title">
+          <h2 id="sum-title" data-t="buy.total">Összesen</h2>
+          <ul class="summary-lines" id="sum-lines"></ul>
+          <div class="summary-total"><span data-t="buy.total">Összesen</span> <strong id="sum-total">0 €</strong></div>
+          <div class="form-error" id="form-error" role="alert" hidden></div>
+          <button class="btn btn-primary btn-block" type="submit" id="pay-btn" data-t="buy.pay">Tovább a fizetéshez</button>
+          <p class="secure" data-t="buy.secure"></p>
+        </aside>
+      </form>
+    </div>
+  </main>
+
+  <footer class="shop-footer">
+    <div class="shop-wrap">
+      <span>© SZIG Feszt</span>
+      <a href="aszf.html">ÁSZF / VOP / Terms</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/shop.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    const S = window.Shop;
+    const $ = id => document.getElementById(id);
+    let types = [];
+    const qty = {};            // typeId -> quantity
+    let holderNames = [];      // names typed so far, by position
+    let holderTouched = [];    // true once the buyer edited that name by hand
+
+    if (S.params.get("cancelled")) $("cancelled").hidden = false;
+
+    async function loadTypes() {
+      const res = await S.api(`/api/ticket-types?lang=${S.lang}`);
+      if (!res.ok) { $("types").innerHTML = `<p class="form-error">${S.esc(S.errorText(res.error))}</p>`; return; }
+      types = res.data.types;
+      $("test-mode").hidden = !res.data.testMode;
+      // Preselect from ?type=xmas (links from the main page)
+      const pre = S.params.get("type");
+      if (pre && !Object.keys(qty).length) {
+        const tt = types.find(x => x.id === pre && x.state === "on_sale");
+        if (tt) qty[tt.id] = 1;
+      }
+      renderTypes();
+      renderHolders();
+      renderSummary();
+    }
+
+    function renderTypes() {
+      $("types").innerHTML = types.map(tt => {
+        const n = qty[tt.id] || 0;
+        const on = tt.state === "on_sale";
+        const stateText = tt.state === "not_started" ? S.t("state.not_started", tt.salesStart ? S.date(tt.salesStart) : "") : S.t("state." + tt.state);
+        return `<div class="type-card${n ? " is-picked" : ""}${on ? "" : " is-off"}">
+          <div>
+            <div class="type-name">${S.esc(tt.name)}</div>
+            <p class="type-desc">${S.esc(tt.description)}</p>
+            <div class="type-price">${S.money(tt.priceCents)}</div>
+            ${tt.lowStock ? `<span class="type-flag">${S.esc(S.t("buy.lowStock", tt.lowStock))}</span>` : ""}
+          </div>
+          ${on ? `<div class="stepper" role="group" aria-label="${S.esc(tt.name)}">
+              <button type="button" data-dec="${tt.id}" aria-label="${S.esc(S.t("buy.less"))}" ${n === 0 ? "disabled" : ""}>−</button>
+              <output aria-live="polite">${n}</output>
+              <button type="button" data-inc="${tt.id}" aria-label="${S.esc(S.t("buy.more"))}" ${n >= tt.maxPerOrder || totalCount() >= 10 ? "disabled" : ""}>+</button>
+            </div>` : `<div class="type-state">${S.esc(stateText)}</div>`}
+        </div>`;
+      }).join("");
+    }
+
+    function totalCount() { return Object.values(qty).reduce((a, b) => a + b, 0); }
+
+    // One name field per ticket, in the order of the type list
+    function ticketSlots() {
+      const slots = [];
+      types.forEach(tt => { for (let i = 0; i < (qty[tt.id] || 0); i++) slots.push(tt); });
+      return slots;
+    }
+
+    function renderHolders() {
+      const slots = ticketSlots();
+      $("holders").innerHTML = slots.map((tt, i) => `<div class="field">
+          <label for="holder-${i}">${S.esc(S.t("buy.ticketN", i + 1))} <small>· ${S.esc(tt.name)}</small></label>
+          <input type="text" id="holder-${i}" data-holder="${i}" autocomplete="${i === 0 ? "name" : "off"}" maxlength="80" value="${S.esc(holderNames[i] || "")}" placeholder="${S.esc(S.t("buy.holder"))}">
+        </div>`).join("");
+      $("holders").dataset.empty = S.t("buy.empty");
+    }
+
+    function renderSummary() {
+      const lines = types.filter(tt => qty[tt.id]).map(tt => `<li><span>${qty[tt.id]} × ${S.esc(tt.name)}</span><span>${S.money(qty[tt.id] * tt.priceCents)}</span></li>`);
+      $("sum-lines").innerHTML = lines.join("");
+      $("sum-total").textContent = S.money(types.reduce((s, tt) => s + (qty[tt.id] || 0) * tt.priceCents, 0));
+    }
+
+    $("types").addEventListener("click", e => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      const id = b.dataset.inc || b.dataset.dec;
+      const tt = types.find(x => x.id === id);
+      if (!tt) return;
+      if (b.dataset.inc && (qty[id] || 0) < tt.maxPerOrder && totalCount() < 10) qty[id] = (qty[id] || 0) + 1;
+      if (b.dataset.dec && qty[id] > 0) qty[id]--;
+      const focusSel = b.dataset.inc ? `[data-inc="${id}"]` : `[data-dec="${id}"]`;
+      renderTypes(); renderHolders(); renderSummary(); hideError();
+      const again = document.querySelector(focusSel);
+      (again && !again.disabled ? again : document.querySelector(`[data-inc="${id}"]`))?.focus();
+    });
+
+    $("holders").addEventListener("input", e => {
+      const i = Number(e.target.dataset.holder);
+      holderNames[i] = e.target.value;
+      holderTouched[i] = true;
+    });
+
+    // The first ticket follows the buyer's name until it is edited by hand
+    $("buyer-name").addEventListener("input", e => {
+      if (!holderTouched[0]) {
+        holderNames[0] = e.target.value;
+        const f = $("holder-0");
+        if (f) f.value = e.target.value;
+      }
+    });
+
+    function showError(code, field) {
+      $("form-error").textContent = S.errorText(code);
+      $("form-error").hidden = false;
+      document.querySelectorAll("[aria-invalid]").forEach(el => el.removeAttribute("aria-invalid"));
+      const el = field && $(field);
+      if (el) { el.setAttribute("aria-invalid", "true"); el.focus(); }
+    }
+    function hideError() { $("form-error").hidden = true; }
+
+    // Fixing a field clears the message about it
+    $("checkout").addEventListener("input", e => {
+      if (e.target.getAttribute("aria-invalid") === "true") { e.target.removeAttribute("aria-invalid"); hideError(); }
+    });
+    $("terms").addEventListener("change", () => { $("terms").removeAttribute("aria-invalid"); hideError(); });
+
+    const FIELD = { buyerName: "buyer-name", buyerEmail: "buyer-email", terms: "terms" };
+
+    $("checkout").addEventListener("submit", async e => {
+      e.preventDefault();
+      hideError();
+      const slots = ticketSlots();
+      if (!slots.length) return showError("empty_cart_local");
+      const tickets = slots.map((tt, i) => ({ type: tt.id, holder: ($("holder-" + i)?.value || "").trim() }));
+      const empty = tickets.findIndex(tk => tk.holder.length < 2);
+      if (empty >= 0) return showError("invalid_holder", "holder-" + empty);
+      const name = $("buyer-name").value.trim();
+      if (name.length < 2) return showError("invalid_name", "buyer-name");
+      const email = $("buyer-email").value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return showError("invalid_email", "buyer-email");
+      if (email.toLowerCase() !== $("buyer-email2").value.trim().toLowerCase()) return showError("email_mismatch", "buyer-email2");
+      if (!$("terms").checked) return showError("terms_required", "terms");
+
+      const btn = $("pay-btn");
+      btn.disabled = true;
+      btn.textContent = S.t("buy.paying");
+      const res = await S.api("/api/checkout", {
+        method: "POST",
+        body: { lang: S.lang, buyer: { name, email }, acceptTerms: true, tickets },
+      });
+      if (res.ok && res.data.redirectUrl) {
+        location.href = res.data.redirectUrl;
+        return;
+      }
+      btn.disabled = false;
+      btn.textContent = S.t("buy.pay");
+      const f = res.data && res.data.field;
+      showError(res.error, f && (f.startsWith("holder-") ? f : FIELD[f]));
+      if (res.error === "sold_out" || res.error === "not_on_sale") loadTypes();
+    });
+
+    // "empty_cart_local" uses the buy.empty text
+    const baseErr = S.errorText;
+    S.errorText = code => code === "empty_cart_local" || code === "empty_cart" ? S.t("buy.empty") : baseErr(code);
+
+    S.onLang(() => { if (types.length) loadTypes(); });
+    loadTypes();
+  })();
+  </script>
+</body>
+</html>

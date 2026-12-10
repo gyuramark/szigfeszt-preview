@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="hu" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SZIG Feszt 2027, augusztus 13. és 14., Sajószentkirály</title>
+  <meta name="description" content="SZIG Feszt, a Szentkirályi Ifjúsági Gasztrofesztivál: 2027. augusztus 13. és 14., Sajószentkirály (Kráľ). Koncertek, gasztronómia, közösség. Jegyek, fellépők, információk.">
+  <meta name="theme-color" content="#120a0e">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SZIG Feszt 2027, augusztus 13. és 14.">
+  <meta property="og:description" content="Szentkirályi Ifjúsági Gasztrofesztivál, Sajószentkirály (Kráľ). Jegyek már kaphatók!">
+  <meta property="og:image" content="assets/img/og-image.jpg">
+  <meta property="og:locale" content="hu_HU">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/img/favicon-512.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Manrope:wght@400;700&display=swap&subset=latin-ext" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/video/hero-poster.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/logo-wordmark.webp">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MusicEvent",
+    "name": "SZIG Feszt 2027",
+    "alternateName": "Szentkirályi Ifjúsági Gasztrofesztivál",
+    "startDate": "2027-08-13",
+    "endDate": "2027-08-14",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "location": {
+      "@type": "Place",
+      "name": "Sajószentkirály (Kráľ)",
+      "address": { "@type": "PostalAddress", "addressLocality": "Kráľ", "addressCountry": "SK" }
+    },
+    "image": ["assets/img/og-image.jpg"],
+    "offers": [
+      { "@type": "Offer", "name": "Normál jegy", "price": "25", "priceCurrency": "EUR" },
+      { "@type": "Offer", "name": "Helyszíni jegy", "price": "30", "priceCurrency": "EUR" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Ugrás a tartalomra</a>
+
+  <!-- A plakát formái (hullámok, ívek): egyszer definiálva, a szekciók újrahasználják -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="wave-a" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0" class="stop-accent"/>
+        <stop offset="1" class="stop-magenta"/>
+      </linearGradient>
+      <linearGradient id="wave-b" x1="1" y1="0" x2="0" y2="1">
+        <stop offset="0" class="stop-accent"/>
+        <stop offset="1" class="stop-magenta"/>
+      </linearGradient>
+      <linearGradient id="wave-c" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" class="stop-magenta"/>
+        <stop offset="0.55" class="stop-accent"/>
+        <stop offset="1" class="stop-accent-hi"/>
+      </linearGradient>
+    </defs>
+    <symbol id="sym-side" viewBox="0 0 200 590" preserveAspectRatio="none"><path fill="url(#wave-b)" d="M200 0c-70 30-130 100-160 190-36 110-10 210 50 290 36 48 74 80 110 100Z"/></symbol>
+    <symbol id="sym-corner" viewBox="0 0 700 300" preserveAspectRatio="none"><path fill="url(#wave-a)" d="M0 40c120-40 230-10 320 60 110 86 210 150 380 200H0Z"/></symbol>
+    <symbol id="sym-band" viewBox="0 0 1440 240" preserveAspectRatio="none">
+      <path fill="url(#wave-c)" d="M0 150C240 60 420 60 620 130s420 100 820-40v80c-380 130-620 60-820 20S240 140 0 230Z"/>
+      <path fill="url(#wave-a)" opacity="0.6" d="M0 205c300-80 520-50 720-10s430 10 720-50v20c-290 70-540 70-720 55S300 165 0 225Z"/>
+    </symbol>
+    <symbol id="sym-arcs" viewBox="0 0 260 260"><g fill="none" stroke-width="3"><path d="M10 10a240 240 0 0 1 240 240"/><path d="M10 40a210 210 0 0 1 210 210"/><path d="M10 70a180 180 0 0 1 180 180"/></g></symbol>
+  </svg>
+
+
+  <!-- ============ FEJLÉC / MENÜ ============ -->
+  <header class="site-header" id="top-nav">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo" aria-label="SZIG Feszt, főoldal">
+        <img src="assets/img/logo-wordmark.webp" alt="SZIG Feszt" width="817" height="404">
+      </a>
+
+      <nav class="nav-links" aria-label="Fő menü">
+        <a href="#fellepok" data-i18n="nav.lineup">Fellépők</a>
+        <a href="#jegyek" data-i18n="nav.tickets">Jegyek</a>
+        <a href="#info" data-i18n="nav.info">Infó</a>
+        <a href="#galeria" data-i18n="nav.gallery">Galéria</a>
+        <a href="#kapcsolat" data-i18n="nav.contact">Kapcsolat</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Nyelv / Jazyk / Language">
+          <button type="button" data-lang="hu" aria-pressed="true">HU</button>
+          <button type="button" data-lang="sk" aria-pressed="false">SK</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a href="#jegyek" class="btn btn-primary btn-sm nav-cta" data-i18n="nav.buy">Jegyvásárlás</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menü megnyitása" data-i18n-aria="nav.open">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Lecsúszó mobil menü -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <nav aria-label="Mobil menü">
+      <a href="#fellepok" data-i18n="nav.lineup">Fellépők</a>
+      <a href="#jegyek" data-i18n="nav.tickets">Jegyek</a>
+      <a href="#info" data-i18n="nav.info">Infó</a>
+      <a href="#galeria" data-i18n="nav.gallery">Galéria</a>
+      <a href="#tamogatok" data-i18n="nav.sponsors">Támogatók</a>
+      <a href="#kapcsolat" data-i18n="nav.contact">Kapcsolat</a>
+    </nav>
+    <div class="mobile-menu-foot">
+      <a href="#jegyek" class="btn btn-primary js-menu-cta" data-i18n="hero.ctaTickets">Jegyet veszek</a>
+      <div class="lang-switch" role="group" aria-label="Nyelv / Jazyk / Language">
+        <button type="button" data-lang="hu" aria-pressed="true">HU</button>
+        <button type="button" data-lang="sk" aria-pressed="false">SK</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <p class="mobile-menu-date">2027. augusztus 13. és 14., Sajószentkirály</p>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ============ HERO: az aftermovie fekete-fehérben, a plakát hullámai alatt ============ -->
+    <section class="hero" id="hero" aria-label="SZIG Feszt 2027">
+      <div class="hero-media" aria-hidden="true">
+        <video class="hero-video" id="hero-video" autoplay muted loop playsinline preload="metadata"
+               poster="assets/video/hero-poster.jpg"
+               data-src-desktop="assets/video/hero-720.mp4"
+               data-src-mobile="assets/video/hero-540.mp4"></video>
+        <div class="hero-shade"></div>
+        <canvas class="hero-snow" id="hero-snow"></canvas>
+        <!-- A kulcsvizuálok hullámai és ívei (márkaelem) -->
+        <svg class="hero-waves" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path class="wave wave--bl" fill="url(#wave-a)" d="M0 640c120-40 230-10 320 60 110 86 210 150 380 200H0Z"/>
+          <path class="wave wave--bl2" fill="url(#wave-a)" d="M0 760c90-10 170 30 240 90l40 50H0Z"/>
+          <path class="wave wave--tr" fill="url(#wave-b)" d="M1440 130c-70 30-130 100-160 190-36 110-10 210 50 290 36 48 74 80 110 100Z"/>
+          <path class="wave wave--br" fill="url(#wave-b)" d="M1440 620c-140 10-230 90-300 180-30 40-60 70-90 100h390Z"/>
+          <g class="arcs" fill="none">
+            <path d="M1000 150a250 250 0 0 1 240 240"/>
+            <path d="M1000 180a220 220 0 0 1 210 210"/>
+            <path d="M1000 210a190 190 0 0 1 180 180"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="hero-content container">
+        <a href="#jegyek" class="xmas-chip js-xmas">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 2 3-2M9 20l3-2 3 2M4 10.5l3.5-.5L6 6.8M20 13.5l-3.5.5 1.5 3.2M4 13.5l3.5.5L6 17.2M20 10.5l-3.5-.5L18 6.8"/></svg>
+          <span data-i18n="hero.xmas">Karácsonyi early bird jegyek most kaphatók!</span>
+        </a>
+
+        <h1 class="hero-logo">
+          <img src="assets/img/logo-wordmark.webp" alt="SZIG Feszt" width="817" height="404" fetchpriority="high">
+          <span class="hero-sub" data-i18n="hero.sub">Szentkirályi Ifjúsági Gasztrofesztivál</span>
+        </h1>
+
+        <p class="hero-when">
+          <span class="hero-date" data-i18n="hero.date">2027. augusztus 13. és 14.</span>
+          <span class="hero-place" data-i18n="hero.place">Sajószentkirály</span>
+        </p>
+
+        <div class="hero-cta">
+          <a href="#jegyek" class="btn btn-primary" data-i18n="hero.ctaTickets">Jegyet veszek</a>
+          <a href="#fellepok" class="btn btn-ghost" data-i18n="hero.ctaLineup">Fellépők</a>
+        </div>
+
+        <div class="countdown" id="countdown" aria-live="polite">
+          <div class="cd-item"><span class="cd-num" data-cd="days">000</span><span class="cd-label" data-i18n="cd.days">nap</span></div>
+          <div class="cd-item"><span class="cd-num" data-cd="hours">00</span><span class="cd-label" data-i18n="cd.hours">óra</span></div>
+          <div class="cd-item"><span class="cd-num" data-cd="minutes">00</span><span class="cd-label" data-i18n="cd.minutes">perc</span></div>
+          <div class="cd-item"><span class="cd-num" data-cd="seconds">00</span><span class="cd-label" data-i18n="cd.seconds">mp</span></div>
+        </div>
+      </div>
+
+      <button class="hero-pause" type="button" aria-pressed="false" aria-label="Videó megállítása" data-i18n-aria="hero.pause">
+        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14M16 5v14"/></svg>
+        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5l11 7-11 7Z"/></svg>
+      </button>
+    </section>
+
+    <!-- ============ RÓLUNK ============ -->
+    <section class="section about" id="rolunk">
+      <svg class="deco deco--side deco--about-side" aria-hidden="true" focusable="false"><use href="#sym-side"/></svg>
+      <svg class="deco deco--arcs deco--about-arcs" aria-hidden="true" focusable="false"><use href="#sym-arcs"/></svg>
+      <div class="dots dots--about" aria-hidden="true"></div>
+      <div class="container about-grid">
+        <div class="about-text reveal">
+          <h2 class="section-title" data-i18n="about.title">Két nap zene, ízek és&nbsp;közösség</h2>
+          <p class="lead" data-i18n="about.p1">A <strong>SZIG Feszt</strong> (azaz a <strong>Szentkirályi Ifjúsági Gasztrofesztivál</strong>) Sajószentkirály nyári nagy találkozója. Hazai sztárfellépők, népzene és rock, finom falatok és egy egész falunyi jó hangulat a kastély árnyékában.</p>
+          <p data-i18n="about.p2">2027-ben ismét két napig szól a zene augusztus 13-án és 14-én. Hozd a barátaidat, a családodat, mi hozzuk a többit!</p>
+        </div>
+        <figure class="about-art reveal">
+          <img src="assets/img/logo-castle.webp" alt="SZIG Feszt logó a sajószentkirályi kastéllyal" width="800" height="640" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ FELLÉPŐK / PROGRAM ============ -->
+    <section class="section lineup" id="fellepok">
+      <svg class="deco deco--arcs deco--lineup-arcs" aria-hidden="true" focusable="false"><use href="#sym-arcs"/></svg>
+      <svg class="deco deco--corner deco--lineup-corner" aria-hidden="true" focusable="false"><use href="#sym-corner"/></svg>
+      <div class="container">
+        <header class="section-head reveal">
+          <h2 class="section-title" data-i18n="lineup.title">Hamarosan bejelentjük!</h2>
+          <p class="lead" data-i18n="lineup.lead">A 2027-es fellépőket hamarosan leleplezzük. Kövess minket Instagramon és TikTokon, hogy elsőként értesülj!</p>
+        </header>
+
+        <div class="days reveal">
+          <!-- TODO: a napi program bejelentésekor ide kerülnek a fellépők és az időpontok -->
+          <article class="day">
+            <p class="day-date"><time datetime="2027-08-13">VIII. 13.</time></p>
+            <h3 data-i18n="lineup.day1">Péntek</h3>
+            <p class="day-tba" data-i18n="lineup.dayTba">A napi program hamarosan érkezik.</p>
+          </article>
+          <article class="day">
+            <p class="day-date"><time datetime="2027-08-14">VIII. 14.</time></p>
+            <h3 data-i18n="lineup.day2">Szombat</h3>
+            <p class="day-tba" data-i18n="lineup.dayTba">A napi program hamarosan érkezik.</p>
+          </article>
+        </div>
+
+        <div class="past-lineup reveal">
+          <div class="sphere sphere--lineup" aria-hidden="true"></div>
+          <div class="dots dots--lineup" aria-hidden="true"></div>
+          <h3 class="past-title" data-i18n="lineup.past">2026-ban nálunk léptek fel:</h3>
+          <ul class="poster-names">
+            <li class="is-big">BSW és a Gang</li>
+            <li class="is-big">TNT</li>
+            <li class="is-big">Sterbinszky &amp; Mynea</li>
+            <li>Irigy Hónaljmirigy</li>
+            <li>Galambos Lajos</li>
+            <li>Nagy Csomor András és zenekara</li>
+            <li>Triász</li>
+            <li>Özörényi Betyárock</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ JEGYEK ============ -->
+    <section class="section tickets" id="jegyek">
+      <svg class="deco deco--band deco--tickets-band" aria-hidden="true" focusable="false"><use href="#sym-band"/></svg>
+      <svg class="deco deco--side deco--tickets-side" aria-hidden="true" focusable="false"><use href="#sym-side"/></svg>
+      <div class="container">
+        <header class="section-head section-head--split reveal">
+          <h2 class="section-title" data-i18n="tickets.title">Biztosítsd a helyed!</h2>
+          <p class="lead" data-i18n="tickets.lead">Minél korábban veszed meg, annál kedvezőbb. A jegyvásárlás a taggin.io biztonságos felületén történik.</p>
+        </header>
+
+        <div class="ticket-grid">
+          <!-- Karácsonyi early bird -->
+          <article class="ticket ticket--featured js-xmas reveal">
+            <div class="ticket-img">
+              <img src="assets/img/banner-karacsony.jpg" alt="SZIG Feszt karácsonyi jegy" width="2048" height="683" loading="lazy">
+            </div>
+            <div class="ticket-body">
+              <h3 data-i18n="tickets.xmasName">Karácsonyi Early Bird</h3>
+              <div class="ticket-row">
+                <p class="ticket-price"><span class="js-early-price" data-i18n="tickets.xmasPrice">Akciós ár</span></p>
+                <span class="ticket-badge" data-i18n="tickets.limited">Korlátozott ideig</span>
+              </div>
+              <ul class="ticket-list">
+                <li data-i18n="tickets.xmasL1">A legkedvezőbb ár, amíg a készlet tart</li>
+                <li data-i18n="tickets.xmasL2">Tökéletes karácsonyi ajándék</li>
+              </ul>
+              <a class="btn btn-primary btn-block js-ticket-link" href="https://szigfeszt.sk/products" target="_blank" rel="noopener" data-i18n="tickets.buy">Megveszem</a>
+            </div>
+          </article>
+
+          <!-- Normál -->
+          <article class="ticket reveal">
+            <div class="ticket-body">
+              <h3 data-i18n="tickets.normalName">Normál jegy</h3>
+              <div class="ticket-row">
+                <p class="ticket-price"><strong>25</strong> €</p>
+                <span class="ticket-badge" data-i18n="tickets.online">Online</span>
+              </div>
+              <ul class="ticket-list">
+                <li data-i18n="tickets.normalL1">Online elővételben</li>
+                <li data-i18n="tickets.normalL2">Az early bird után érhető el</li>
+              </ul>
+              <a class="btn btn-ghost btn-block js-ticket-link" href="https://szigfeszt.sk/products" target="_blank" rel="noopener" data-i18n="tickets.buy">Megveszem</a>
+            </div>
+          </article>
+
+          <!-- Helyszíni -->
+          <article class="ticket reveal">
+            <div class="ticket-body">
+              <h3 data-i18n="tickets.gateName">Helyszíni jegy</h3>
+              <div class="ticket-row">
+                <p class="ticket-price"><strong>30</strong> €</p>
+                <span class="ticket-badge" data-i18n="tickets.gate">Helyszínen</span>
+              </div>
+              <ul class="ticket-list">
+                <li data-i18n="tickets.gateL1">A fesztivál napján, a bejáratnál</li>
+                <li data-i18n="tickets.gateL2">Spórolj, vedd meg előre online!</li>
+              </ul>
+              <span class="btn btn-disabled btn-block" aria-disabled="true" data-i18n="tickets.gateBtn">Csak a helyszínen</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INFÓ + GYIK ============ -->
+    <section class="section info" id="info">
+      <svg class="deco deco--arcs deco--info-arcs" aria-hidden="true" focusable="false"><use href="#sym-arcs"/></svg>
+      <svg class="deco deco--side deco--info-side" aria-hidden="true" focusable="false"><use href="#sym-side"/></svg>
+      <div class="container">
+        <div class="info-grid">
+          <div class="info-main">
+            <h2 class="section-title reveal" data-i18n="info.title">Minden, amit tudnod kell</h2>
+            <div class="info-list reveal">
+              <div class="info-row">
+                <h3 class="info-term">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+                  <span data-i18n="info.placeT">Helyszín</span>
+                </h3>
+                <p class="info-text" data-i18n="info.placeP">Sajószentkirály (szlovákul: Kráľ), Szlovákia, a Sajó völgyében, a magyar határ közelében.</p>
+              </div>
+              <div class="info-row">
+                <h3 class="info-term">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 16H5V10h14v10Z"/></svg>
+                  <span data-i18n="info.dateT">Időpont</span>
+                </h3>
+                <p class="info-text" data-i18n="info.dateP">2027. augusztus 13. (péntek) és 14. (szombat). A kapunyitás időpontját hamarosan közöljük.</p>
+              </div>
+              <div class="info-row">
+                <h3 class="info-term">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.9 6a1.5 1.5 0 0 0-1.4-1H6.5a1.5 1.5 0 0 0-1.4 1L3 12v8a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1h12v1a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-8l-2.1-6ZM6.5 16a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3ZM5 11l1.5-4.5h11L19 11H5Z"/></svg>
+                  <span data-i18n="info.travelT">Megközelítés &amp; parkolás</span>
+                </h3>
+                <p class="info-text" data-i18n="info.travelP">Autóval a legegyszerűbb: írd be a navigációba, hogy „Kráľ, Slovensko”. A parkolásról a fesztivál előtt részletes tájékoztatót adunk.</p>
+              </div>
+              <div class="info-row">
+                <h3 class="info-term">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.1 13.34 2 7.24 3.41 5.83l6.1 6.1-1.41 1.41Zm6.78-1.81c1.53.71 3.68.21 5.27-1.38 1.91-1.91 2.28-4.65.81-6.12-1.46-1.46-4.2-1.1-6.12.81-1.59 1.59-2.09 3.74-1.38 5.27L3.7 19.87l1.41 1.41L12 14.41l6.88 6.88 1.41-1.41L13.41 13l1.47-1.47Z"/></svg>
+                  <span data-i18n="info.foodT">Gasztro</span>
+                </h3>
+                <p class="info-text" data-i18n="info.foodP">A SZIG Feszt gasztrofesztivál is: helyi ízek, bőséges kínálat és frissítők várnak egész nap.</p>
+              </div>
+            </div>
+          </div>
+
+          <figure class="map-wrap reveal">
+            <iframe title="Térkép: Sajószentkirály (Kráľ)" data-i18n-title="info.mapTitle"
+                    src="https://maps.google.com/maps?q=Kr%C3%A1%C4%BE%2C%20Slovakia&amp;z=13&amp;output=embed"
+                    loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            <figcaption>
+              <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Kr%C3%A1%C4%BE%2C%20Slovakia" target="_blank" rel="noopener" data-i18n="info.mapOpen">Megnyitás Google Térképen</a>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- GYIK -->
+      <!-- TODO: a válaszokat a szervezőknek ellenőrizni kell -->
+      <div class="faq-band" id="gyik">
+        <svg class="deco deco--corner deco--faq-corner" aria-hidden="true" focusable="false"><use href="#sym-corner"/></svg>
+        <div class="dots dots--faq" aria-hidden="true"></div>
+        <div class="container faq">
+          <h3 class="faq-title reveal" data-i18n="faq.title">Gyakori kérdések</h3>
+          <div class="faq-list reveal">
+            <details>
+              <summary data-i18n="faq.q1">Hol tudok jegyet venni?</summary>
+              <p data-i18n="faq.a1">Online a taggin.io felületén: kattints bármelyik „Megveszem” gombra a Jegyek résznél. A fesztivál napján a bejáratnál is lesz jegyvásárlási lehetőség, de drágábban (30 €).</p>
+            </details>
+            <details>
+              <summary data-i18n="faq.q2">Mennyibe kerül a jegy?</summary>
+              <p data-i18n="faq.a2">Karácsonyi early bird: akciós ár, korlátozott ideig. Normál online jegy: 25 €. Helyszíni jegy: 30 €.</p>
+            </details>
+            <details>
+              <summary data-i18n="faq.q3">Mikor derül ki, kik lépnek fel?</summary>
+              <p data-i18n="faq.a3">A fellépőket folyamatosan jelentjük be az Instagram és TikTok oldalainkon, valamint itt, a weboldalon.</p>
+            </details>
+            <details>
+              <summary data-i18n="faq.q4">Hogyan kapom meg a jegyemet?</summary>
+              <p data-i18n="faq.a4">Sikeres vásárlás után a jegyet e-mailben kapod meg. A belépéskor elég a telefonodon felmutatni.</p>
+            </details>
+            <details>
+              <summary data-i18n="faq.q5">Mi történik rossz idő esetén?</summary>
+              <p data-i18n="faq.a5">A fesztivál esőben is megrendezésre kerül. Esetleges változásokról a közösségi oldalainkon adunk hírt.</p>
+            </details>
+            <details>
+              <summary data-i18n="faq.q6">Kihez fordulhatok kérdéssel?</summary>
+              <p data-i18n="faq.a6">Hívd bátran a szervezőket (az elérhetőségeket a Kapcsolat résznél találod), vagy írj nekünk Instagramon.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GALÉRIA ============ -->
+    <section class="section gallery" id="galeria">
+      <svg class="deco deco--band deco--gallery-band" aria-hidden="true" focusable="false"><use href="#sym-band"/></svg>
+      <div class="container">
+        <header class="section-head section-head--split reveal">
+          <h2 class="section-title" data-i18n="gallery.title">Így telt a SZIG Feszt 2026</h2>
+          <p class="gallery-more">
+            <a class="btn btn-ghost" href="https://www.instagram.com/szigfeszt/" target="_blank" rel="noopener" data-i18n="gallery.more">További képek Instagramon</a>
+          </p>
+        </header>
+
+        <div class="gallery-grid" id="gallery-grid">
+          <a href="assets/img/gallery/ig-01.jpg" class="g-item g-wide" data-caption="SZIG Feszt 2026"><img src="assets/img/gallery/ig-01.jpg" alt="Esti koncert a nagyszínpadon, tömeg" loading="lazy" width="640" height="360"></a>
+          <a href="assets/img/gallery/video-1.jpg" class="g-item" data-caption="SZIG Feszt 2026, gasztro"><img src="assets/img/gallery/video-1.jpg" alt="Borkóstoló a gasztrosátorban" loading="lazy" width="1280" height="720"></a>
+          <a href="assets/img/gallery/ig-08.jpg" class="g-item" data-caption="Fotó: Molnár Nikolas"><img src="assets/img/gallery/ig-08.jpg" alt="Fellépők a vörös fényben úszó színpadon, konfettiesővel" loading="lazy" width="640" height="427"></a>
+          <a href="assets/img/gallery/ig-02.jpg" class="g-item g-tall" data-caption="A sajószentkirályi kastély"><img src="assets/img/gallery/ig-02.jpg" alt="A sajószentkirályi kastély légifelvételen" loading="lazy" width="360" height="640"></a>
+          <a href="assets/img/gallery/video-2.jpg" class="g-item" data-caption="SZIG Feszt 2026"><img src="assets/img/gallery/video-2.jpg" alt="Néptáncos pár a színpadon" loading="lazy" width="1280" height="720"></a>
+          <a href="assets/img/gallery/ig-04.jpg" class="g-item" data-caption="SZIG Feszt 2026, gasztro"><img src="assets/img/gallery/ig-04.jpg" alt="Gasztrotál levessel és falatkákkal" loading="lazy" width="640" height="427"></a>
+          <a href="assets/img/gallery/ig-07.jpg" class="g-item" data-caption="SZIG Feszt 2026"><img src="assets/img/gallery/ig-07.jpg" alt="Fekete-fehér fotó egy énekesről a színpadon" loading="lazy" width="640" height="426"></a>
+          <a href="assets/img/gallery/ig-05.jpg" class="g-item g-tall" data-caption="Fotó: Magyar Fiatalok Szövetsége"><img src="assets/img/gallery/ig-05.jpg" alt="Kék fényben úszó koncert, feltartott kezek" loading="lazy" width="360" height="640"></a>
+          <a href="assets/img/gallery/video-3.jpg" class="g-item" data-caption="SZIG Feszt 2026"><img src="assets/img/gallery/video-3.jpg" alt="Mosolygó látogatók naplementében" loading="lazy" width="1280" height="720"></a>
+          <a href="assets/img/gallery/video-4.jpg" class="g-item g-wide" data-caption="SZIG Feszt 2026"><img src="assets/img/gallery/video-4.jpg" alt="Bulizó közönség" loading="lazy" width="1280" height="720"></a>
+          <a href="assets/img/gallery/ig-06.jpg" class="g-item g-wide" data-caption="Fotó: Molnár Nikolas"><img src="assets/img/gallery/ig-06.jpg" alt="Énekes hátulról, előtte a naplementés tömeg" loading="lazy" width="640" height="426"></a>
+          <a href="assets/img/gallery/ig-03.jpg" class="g-item g-tall" data-caption="SZIG Feszt 2026"><img src="assets/img/gallery/ig-03.jpg" alt="Fesztiválozók a lemenő nap fényében" loading="lazy" width="360" height="640"></a>
+          <a href="assets/img/gallery/video-5.jpg" class="g-item" data-caption="SZIG Feszt 2026"><img src="assets/img/gallery/video-5.jpg" alt="Éjszakai tömeg a színpad előtt" loading="lazy" width="1280" height="720"></a>
+          <a href="assets/img/gallery/video-6.jpg" class="g-item" data-caption="SZIG Feszt 2026"><img src="assets/img/gallery/video-6.jpg" alt="Éjszakai buli, felemelt kezek" loading="lazy" width="1280" height="720"></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TÁMOGATÓK ============ -->
+    <section class="sponsors" id="tamogatok">
+      <svg class="deco deco--side deco--sponsors-side" aria-hidden="true" focusable="false"><use href="#sym-side"/></svg>
+      <div class="sphere sphere--sponsors" aria-hidden="true"></div>
+      <div class="container sponsors-inner reveal">
+        <h2 class="section-title" data-i18n="sponsors.title">Akik nélkül nem menne</h2>
+        <!-- TODO: ide kerülnek a támogatók logói: <a class="sponsor" href="..."><img src="..." alt="..." width="..." height="..."></a> -->
+        <div class="sponsor-grid"></div>
+        <p class="sponsor-cta">
+          <span data-i18n="sponsors.cta">Szeretnél te is támogatónk lenni?</span>
+          <a href="#kapcsolat" data-i18n="sponsors.ctaLink">Vedd fel velünk a kapcsolatot</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ KAPCSOLAT ============ -->
+    <section class="section contact" id="kapcsolat">
+      <svg class="deco deco--corner deco--contact-corner" aria-hidden="true" focusable="false"><use href="#sym-corner"/></svg>
+      <svg class="deco deco--arcs deco--contact-arcs" aria-hidden="true" focusable="false"><use href="#sym-arcs"/></svg>
+      <div class="container contact-grid">
+        <h2 class="section-title reveal" data-i18n="contact.title">Kérdésed van? Keress minket!</h2>
+
+        <div class="contact-list reveal">
+          <a class="contact-row" href="tel:+421904256655">
+            <span class="contact-who"><strong>Jozef Bolaček</strong><span data-i18n="contact.organizer">Szervező</span></span>
+            <span class="contact-value">+421 904 256 655</span>
+          </a>
+          <a class="contact-row" href="tel:+421950693598">
+            <span class="contact-who"><strong data-i18n="contact.name2">Szabó Zoltán</strong><span data-i18n="contact.organizer">Szervező</span></span>
+            <span class="contact-value">+421 950 693 598</span>
+          </a>
+          <a class="contact-row js-email" href="#" hidden>
+            <span class="contact-who"><strong data-i18n="contact.write">Írj nekünk</strong><span>E-mail</span></span>
+            <span class="contact-value js-email-text"></span>
+          </a>
+
+          <div class="socials">
+            <p data-i18n="contact.follow">Kövess minket:</p>
+            <ul>
+              <li><a href="https://www.instagram.com/szigfeszt/" target="_blank" rel="noopener" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2Zm0 4.6a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4Zm0 8.6a3.4 3.4 0 1 1 0-6.8 3.4 3.4 0 0 1 0 6.8Zm5.4-9.9a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z"/></svg>
+                <span>@szigfeszt</span></a></li>
+              <li><a href="https://www.tiktok.com/@szigfeszt" target="_blank" rel="noopener" aria-label="TikTok">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 4.9 5.7V9a7.3 7.3 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.2-1.5Z"/></svg>
+                <span>@szigfeszt</span></a></li>
+              <li class="js-facebook" hidden><a href="#" target="_blank" rel="noopener" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.6c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2H8.2v3.2h2.6V22H14v-10.3h2.6l.4-3.2h-3Z"/></svg>
+                <span>Facebook</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ LÁBLÉC ============ -->
+  <footer class="site-footer">
+    <svg class="deco deco--band deco--footer-band" aria-hidden="true" focusable="false"><use href="#sym-band"/></svg>
+    <div class="container footer-mast">
+      <img class="footer-logo" src="assets/img/logo-wordmark.webp" alt="SZIG Feszt" width="817" height="404" loading="lazy">
+      <p class="footer-tag" data-i18n="footer.tag">Szentkirályi Ifjúsági Gasztrofesztivál<br>2027. augusztus 13. és 14.<br>Sajószentkirály</p>
+      <nav class="footer-links" aria-label="Lábléc menü">
+        <a href="#fellepok" data-i18n="nav.lineup">Fellépők</a>
+        <a href="#jegyek" data-i18n="nav.tickets">Jegyek</a>
+        <a href="#info" data-i18n="nav.info">Infó</a>
+        <a href="#gyik" data-i18n="nav.faq">GYIK</a>
+        <a href="#galeria" data-i18n="nav.gallery">Galéria</a>
+        <a href="#kapcsolat" data-i18n="nav.contact">Kapcsolat</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> SZIG Feszt. <span data-i18n="footer.rights">Minden jog fenntartva.</span></p>
+      <a href="#hero" class="to-top" data-i18n="footer.top">Vissza a tetejére</a>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Képnézegető" hidden>
+    <button class="lb-btn lb-close" type="button" aria-label="Bezárás" data-i18n-aria="lb.close">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <button class="lb-btn lb-prev" type="button" aria-label="Előző kép" data-i18n-aria="lb.prev">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <figure>
+      <img id="lb-img" src="assets/img/gallery/ig-01.jpg" alt="" width="640" height="360" loading="lazy">
+      <figcaption id="lb-cap"></figcaption>
+    </figure>
+    <button class="lb-btn lb-next" type="button" aria-label="Következő kép" data-i18n-aria="lb.next">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
